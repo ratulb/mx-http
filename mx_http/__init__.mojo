@@ -4,6 +4,7 @@ from mojobox.http import *
 from .composite_http import CompositeHttp
 from .host_runtime import (
     DriverThread,
+    QueueIds,
     QueueInbound,
     SharedWorkQueue,
     spawn_driver,

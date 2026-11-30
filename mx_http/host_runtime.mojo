@@ -38,6 +38,23 @@ struct SharedSpinLock:
             expected = Int64(owner)
 
 
+struct QueueIds(IdSource, Movable):
+    var lock: SharedSpinLock
+    var counter: Int
+
+    def __init__(out self):
+        self.lock = SharedSpinLock()
+        self.counter = 0
+
+    def next_id(mut self, node: String) raises -> String:
+        var owner = Int(Pointer(to=self.lock))
+        self.lock.lock(owner)
+        var value = self.counter + 1
+        self.counter = value
+        _ = self.lock.unlock(owner)
+        return node + String(":") + String(value)
+
+
 @fieldwise_init
 struct DriverContext[
     D: Driver & Movable & Deinitable,
