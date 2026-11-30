@@ -1,5 +1,10 @@
-from std.collections import Dict
+from std.atomic import Atomic, Ordering
+from std.collections import Dict, Optional
+from std.memory import Layout, Pointer, alloc
+from std.time import perf_counter_ns
 
+from flare.runtime import libc_usleep
+from flare.runtime._thread import ThreadHandle, _OpaquePtr, _null_ptr
 from flare.uds import UnixListener, UnixStream
 
 from mojobox import XMLform, data_limits
@@ -220,13 +225,32 @@ struct SameHostHttp(Http, Movable):
         return HttpReader()
 
 
-def _peer_of(req: HttpReq, nodes: NodeTable) raises -> String:
+def _bearer_token(req: HttpReq) raises -> String:
     for e in req.headers.items():
         if e.key.lower() != String("authorization"):
             continue
         var auth = e.value.copy()
         if auth.startswith(String("Bearer ")):
-            return nodes.node_for_token(String(auth[byte=7:]))
+            return String(auth[byte=7:])
+    return String()
+
+
+def _peer_of(
+    req: HttpReq, nodes: Pointer[NodeTable, MutUntrackedOrigin]
+) raises -> String:
+    return nodes[].node_for_token(_bearer_token(req))
+
+
+@fieldwise_init
+struct UdsAuth(Copyable, Movable):
+    var token: String
+    var node: String
+
+
+def _peer_of_auth(req: HttpReq, auth: UdsAuth) raises -> String:
+    var token = _bearer_token(req)
+    if token == auth.token:
+        return auth.node.copy()
     return String()
 
 
@@ -241,12 +265,13 @@ def _serve_stream[T: HttpIn & Movable & Deinitable](
         if not _safe_request(req):
             resp = error_response(HTTP_BAD_REQUEST, String("bad request"))
         else:
+            var peer = _peer_of(req, nodes)
             var inbound = HttpInReq(
                 req.method.copy(),
                 req.path.copy(),
                 req.headers.copy(),
                 req.body.copy(),
-                _peer_of(req, nodes[]),
+                peer,
             )
             resp = handler[].serve(inbound)
     except:
@@ -287,3 +312,102 @@ def serve_uds[T: HttpIn & Movable & Deinitable](
             _serve_stream(stream, handler_ptr, nodes_ptr)
         except:
             pass
+
+
+def _serve_stream_auth[T: HttpIn & Movable & Deinitable](
+    mut stream: UnixStream,
+    handler: Pointer[T, MutUntrackedOrigin],
+    auth: UdsAuth,
+) raises:
+    var resp: HttpResp
+    try:
+        var req = decode_request(_read_frame(stream))
+        if not _safe_request(req):
+            resp = error_response(HTTP_BAD_REQUEST, String("bad request"))
+        else:
+            var peer = _peer_of_auth(req, auth)
+            var inbound = HttpInReq(
+                req.method.copy(),
+                req.path.copy(),
+                req.headers.copy(),
+                req.body.copy(),
+                peer,
+            )
+            resp = handler[].serve(inbound)
+    except:
+        resp = error_response(HTTP_INTERNAL_SERVER_ERROR, String("handler failed"))
+    try:
+        _write_frame(stream, encode_response(resp))
+    except:
+        pass
+
+
+@fieldwise_init
+struct UdsOnceContext[I: HttpIn & Movable & Deinitable]:
+    var path: String
+    var handler: Pointer[Self.I, MutUntrackedOrigin]
+    var auth: UdsAuth
+    var ready: Int64
+
+
+def _uds_once_loop[I: HttpIn & Movable & Deinitable](arg: _OpaquePtr) -> _OpaquePtr:
+    var ctx = Pointer[UdsOnceContext[I], MutUntrackedOrigin](
+        unsafe_from_address=Int(arg)
+    )
+    var ready = Pointer(to=ctx[].ready).unsafe_bitcast[Scalar[DType.int64]]()
+    try:
+        var listener = UnixListener.bind_with_options(ctx[].path)
+        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(1))
+        var stream = listener.accept()
+        _serve_stream_auth(stream, ctx[].handler, ctx[].auth)
+        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(2))
+    except:
+        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(-1))
+    return _null_ptr()
+
+
+struct UdsServerThread[I: HttpIn & Movable & Deinitable](Movable):
+    var handle: Optional[ThreadHandle]
+    var context: Pointer[UdsOnceContext[Self.I], MutUntrackedOrigin]
+
+    def __init__(
+        out self,
+        var handle: ThreadHandle,
+        context: Pointer[UdsOnceContext[Self.I], MutUntrackedOrigin],
+    ):
+        self.handle = Optional[ThreadHandle](handle^)
+        self.context = context
+
+    def wait_ready(mut self, timeout_ms: Int) raises:
+        var ready = Pointer(to=self.context[].ready).unsafe_bitcast[
+            Scalar[DType.int64]
+        ]()
+        var deadline = perf_counter_ns() + timeout_ms * 1_000_000
+        while True:
+            var state = Atomic[Int64].load[ordering=Ordering.ACQUIRE](ready)
+            if state == 1 or state == 2:
+                return
+            if state < 0:
+                raise Error("uds server failed to bind")
+            if perf_counter_ns() >= deadline:
+                raise Error("uds server not ready")
+            _ = libc_usleep(1000)
+
+    def join(mut self) raises:
+        if self.handle:
+            var handle = self.handle.take()
+            handle.join()
+        self.context.unsafe_free()
+
+
+def spawn_uds_once[I: HttpIn & Movable & Deinitable](
+    path: String,
+    handler: Pointer[I, MutUntrackedOrigin],
+    var auth: UdsAuth,
+) raises -> UdsServerThread[I]:
+    var context = alloc(Layout[UdsOnceContext[I]](count=1)).unsafe_leak()
+    context.unsafe_write(UdsOnceContext[I](path, handler, auth^, Int64(0)))
+    var handle = ThreadHandle.spawn_os[_uds_once_loop[I]](
+        _OpaquePtr(unsafe_from_address=Int(context))
+    )
+    return UdsServerThread[I](handle^, context)

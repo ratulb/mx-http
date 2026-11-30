@@ -1,4 +1,5 @@
 from std.collections import Dict
+from std.memory import Pointer
 from std.testing import assert_equal, assert_true
 
 from flare.uds import UnixStream
@@ -11,17 +12,20 @@ from mojobox.http import (
     HttpReq,
     HttpResp,
     NET_DENIED,
+    NET_OK,
 )
 
 from mx_http.composite_http import CompositeHttp
 from mx_http.node_table import NodeTable
 from mx_http.same_host import (
     SameHostHttp,
+    UdsAuth,
     decode_request,
     decode_response,
     encode_request,
     encode_response,
     read_frame,
+    spawn_uds_once,
     uds_path,
     serve_uds_once,
     write_frame,
@@ -32,12 +36,26 @@ def socket_path() raises -> String:
     return String("/tmp/opencode/mx_http_same_host_test.sock")
 
 
+def composite_socket_path() raises -> String:
+    return String("/tmp/opencode/mx_http_composite_test.sock")
+
+
 struct EchoInbound(HttpIn, Movable):
     def __init__(out self):
         pass
 
     def serve(self, req: HttpInReq) raises -> HttpResp:
         return HttpResp(HTTP_OK, Dict[String, String](), String("ok"))
+
+
+struct PeerEchoInbound(HttpIn, Movable):
+    def __init__(out self):
+        pass
+
+    def serve(self, req: HttpInReq) raises -> HttpResp:
+        return HttpResp(
+            HTTP_OK, Dict[String, String](), String("peer=") + req.peer_node
+        )
 
 
 def make_nodes(base_url: String) raises -> NodeTable:
@@ -102,6 +120,27 @@ def test_node_table_token() raises:
     assert_equal(nodes.node_for_token(String("missing")), String())
 
 
+def test_composite_uds_round_trip() raises:
+    var socket = composite_socket_path()
+    var url = String("unix:") + socket
+    var handler = PeerEchoInbound()
+    var handler_ptr = Pointer[PeerEchoInbound, MutUntrackedOrigin](
+        unsafe_from_address=Int(Pointer(to=handler))
+    )
+    var server = spawn_uds_once(
+        socket,
+        handler_ptr,
+        UdsAuth(String("t-local"), String("local")),
+    )
+    server.wait_ready(2000)
+    var http = CompositeHttp(make_nodes(url.copy()))
+    var result = http.send(String("local"), make_request(), 1000)
+    server.join()
+    assert_equal(result.kind, NET_OK)
+    assert_equal(result.resp.status, HTTP_OK)
+    assert_equal(result.resp.body, String("peer=local"))
+
+
 def test_same_host_denies_unknown_node() raises:
     var http = SameHostHttp(NodeTable())
     var result = http.send(String("missing"), make_request(), 1000)
@@ -129,6 +168,8 @@ def main() raises:
     print("  ok   uds path parsing")
     test_node_table_token()
     print("  ok   node table token lookup")
+    test_composite_uds_round_trip()
+    print("  ok   composite uds round trip")
     test_same_host_denies_unknown_node()
     print("  ok   same host unknown node")
     test_same_host_denies_non_unix_node()
