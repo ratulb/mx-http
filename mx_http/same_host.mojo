@@ -11,6 +11,7 @@ from mojobox import XMLform, data_limits
 from mojobox.http import (
     HTTP_BAD_REQUEST,
     HTTP_INTERNAL_SERVER_ERROR,
+    HTTP_UNAUTHORIZED,
     Http,
     HttpIn,
     HttpInReq,
@@ -326,14 +327,17 @@ def _serve_stream_auth[T: HttpIn & Movable & Deinitable](
             resp = error_response(HTTP_BAD_REQUEST, String("bad request"))
         else:
             var peer = _peer_of_auth(req, auth)
-            var inbound = HttpInReq(
-                req.method.copy(),
-                req.path.copy(),
-                req.headers.copy(),
-                req.body.copy(),
-                peer,
-            )
-            resp = handler[].serve(inbound)
+            if peer.byte_length() == 0:
+                resp = error_response(HTTP_UNAUTHORIZED, String("unauthorized"))
+            else:
+                var inbound = HttpInReq(
+                    req.method.copy(),
+                    req.path.copy(),
+                    req.headers.copy(),
+                    req.body.copy(),
+                    peer,
+                )
+                resp = handler[].serve(inbound)
     except:
         resp = error_response(HTTP_INTERNAL_SERVER_ERROR, String("handler failed"))
     try:
