@@ -250,6 +250,8 @@ struct UdsAuth(Copyable, Movable):
 
 def _peer_of_auth(req: HttpReq, auth: UdsAuth) raises -> String:
     var token = _bearer_token(req)
+    if token.byte_length() == 0 or auth.token.byte_length() == 0:
+        return String()
     if token == auth.token:
         return auth.node.copy()
     return String()

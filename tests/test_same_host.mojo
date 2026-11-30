@@ -164,6 +164,29 @@ def test_composite_uds_rejects_wrong_token() raises:
     assert_equal(result.resp.status, HTTP_UNAUTHORIZED)
 
 
+def test_composite_uds_rejects_empty_token() raises:
+    var socket = String("/tmp/opencode/mx_http_composite_empty_token_test.sock")
+    var url = String("unix:") + socket
+    var handler = PeerEchoInbound()
+    var handler_ptr = Pointer[PeerEchoInbound, MutUntrackedOrigin](
+        unsafe_from_address=Int(Pointer(to=handler))
+    )
+    var server = spawn_uds_once(
+        socket,
+        handler_ptr,
+        UdsAuth(String(), String("local")),
+    )
+    server.wait_ready(2000)
+    var nodes = NodeTable()
+    nodes.add(String("local"), url.copy(), String())
+    var http = CompositeHttp(nodes^)
+    var result = http.send(String("local"), make_request(), 1000)
+    server.join()
+    assert_equal(result.kind, NET_OK)
+    assert_equal(result.resp.status, HTTP_UNAUTHORIZED)
+    assert_equal(result.resp.body, String("unauthorized"))
+
+
 def test_same_host_denies_unknown_node() raises:
     var http = SameHostHttp(NodeTable())
     var result = http.send(String("missing"), make_request(), 1000)
@@ -195,6 +218,8 @@ def main() raises:
     print("  ok   composite uds round trip")
     test_composite_uds_rejects_wrong_token()
     print("  ok   composite uds rejects wrong token")
+    test_composite_uds_rejects_empty_token()
+    print("  ok   composite uds rejects empty token")
     test_same_host_denies_unknown_node()
     print("  ok   same host unknown node")
     test_same_host_denies_non_unix_node()
