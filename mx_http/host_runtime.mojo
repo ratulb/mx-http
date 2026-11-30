@@ -19,23 +19,26 @@ from mojobox.http import (
 )
 
 
+comptime LOCK_OWNER = Int64(1)
+
+
 struct SharedSpinLock:
     var counter: Atomic[Int64]
 
     def __init__(out self):
         self.counter = Atomic[Int64](Int64(-1))
 
-    def lock(mut self, owner: Int):
+    def lock(mut self):
         while True:
             var expected = Int64(-1)
-            if self.counter.compare_exchange(expected, Int64(owner)):
+            if self.counter.compare_exchange(expected, LOCK_OWNER):
                 return
             _ = libc_usleep(100)
 
-    def unlock(mut self, owner: Int):
-        var expected = Int64(owner)
+    def unlock(mut self):
+        var expected = LOCK_OWNER
         while not self.counter.compare_exchange(expected, Int64(-1)):
-            expected = Int64(owner)
+            expected = LOCK_OWNER
 
 
 struct QueueIds(IdSource, Movable):
@@ -47,11 +50,10 @@ struct QueueIds(IdSource, Movable):
         self.counter = 0
 
     def next_id(mut self, node: String) raises -> String:
-        var owner = Int(Pointer(to=self.lock))
-        self.lock.lock(owner)
+        self.lock.lock()
         var value = self.counter + 1
         self.counter = value
-        _ = self.lock.unlock(owner)
+        self.lock.unlock()
         return node + String(":") + String(value)
 
 
@@ -76,24 +78,22 @@ struct SharedWorkQueue(WorkQueue, ReplySink, Movable):
         self.replies = Dict[String, HttpResp]()
 
     def enqueue(mut self, var item: HostWork) raises:
-        var owner = Int(Pointer(to=self.lock))
-        self.lock.lock(owner)
+        self.lock.lock()
         try:
             self.work.append(item^)
         finally:
-            _ = self.lock.unlock(owner)
+            self.lock.unlock()
 
     def dequeue(mut self, timeout_ms: Int) raises -> Optional[HostWork]:
         var deadline = perf_counter_ns() + timeout_ms * 1_000_000
         while True:
             var found = Optional[HostWork]()
-            var owner = Int(Pointer(to=self.lock))
-            self.lock.lock(owner)
+            self.lock.lock()
             try:
                 if len(self.work) > 0:
                     found = Optional[HostWork](self.work.pop(0))
             finally:
-                _ = self.lock.unlock(owner)
+                self.lock.unlock()
             if found:
                 return found^
             if perf_counter_ns() >= deadline:
@@ -101,24 +101,22 @@ struct SharedWorkQueue(WorkQueue, ReplySink, Movable):
             _ = libc_usleep(1000)
 
     def publish(mut self, corr: String, var resp: HttpResp) raises:
-        var owner = Int(Pointer(to=self.lock))
-        self.lock.lock(owner)
+        self.lock.lock()
         try:
             self.replies[corr] = resp.copy()
         finally:
-            _ = self.lock.unlock(owner)
+            self.lock.unlock()
 
     def wait(mut self, corr: String, timeout_ms: Int) raises -> HttpResp:
         var deadline = perf_counter_ns() + timeout_ms * 1_000_000
         while True:
-            var owner = Int(Pointer(to=self.lock))
-            self.lock.lock(owner)
+            self.lock.lock()
             var ready = corr in self.replies
             if ready:
                 var resp = self.replies.pop(corr)
-                _ = self.lock.unlock(owner)
+                self.lock.unlock()
                 return resp^
-            _ = self.lock.unlock(owner)
+            self.lock.unlock()
             if perf_counter_ns() >= deadline:
                 var headers = Dict[String, String]()
                 return HttpResp(
