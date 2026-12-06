@@ -3,7 +3,7 @@ from std.collections import Dict
 from flare.prelude import HttpServer, SocketAddr
 from flare.testing import fork_server, kill_forked_server
 
-from mojobox.http import HttpReq, NET_OK
+from mx_http.http import HttpReq, NET_OK
 
 from mx_http.http_flare import FlareHttp
 from mx_http.inbound_flare import BridgeHandler

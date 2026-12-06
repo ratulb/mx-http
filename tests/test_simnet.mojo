@@ -1,4 +1,4 @@
-from mojobox.http_contract import run_http_contract, run_http_in_contract
+from mx_http.http_contract import run_http_contract, run_http_in_contract
 
 from mx_http.simnet import SimInbound, SimNet
 

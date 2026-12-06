@@ -1,6 +1,6 @@
 from std.collections import Dict
 
-from mojobox.http import (
+from .http import (
     HTTP_ACCEPTED,
     HTTP_OK,
     HTTP_UNAUTHORIZED,

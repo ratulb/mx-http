@@ -2,9 +2,9 @@ from std.collections import Dict
 from std.memory import Layout, Pointer, alloc
 from std.testing import assert_equal, assert_true
 
-from mojobox.host_runtime import Driver, HostWork
-from mojobox.host_runtime_contract import run_driver_contract
-from mojobox.http import HTTP_ACCEPTED, HttpInReq, HttpResp
+from mx_http.host_contract import Driver, HostWork
+from mx_http.host_contract import run_driver_contract
+from mx_http.http import HTTP_ACCEPTED, HttpInReq, HttpResp
 
 from mx_http.host_runtime import QueueIds, QueueInbound, SharedWorkQueue, spawn_driver
 

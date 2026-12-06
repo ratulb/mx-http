@@ -15,17 +15,17 @@ backend = { name = "pixi-build-mojo", version = "*" }
 
 [package.build-dependencies]
 mojo-compiler = ">=1.2.0"
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "82b6b955808ac6855bc842dcbbf53011202a97f7" }
 flare = { git = "https://github.com/ratulb/flare.git", rev = "98d302725e764c42fcad2fd73da21b59eedff0ad" }
-mojobox = { git = "https://github.com/ratulb/mojobox", rev = "96fd7dc46ac426dda5f3e0784f2cf9f2275b69ed" }
 
 [package.run-dependencies]
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "82b6b955808ac6855bc842dcbbf53011202a97f7" }
 flare = { git = "https://github.com/ratulb/flare.git", rev = "98d302725e764c42fcad2fd73da21b59eedff0ad" }
-mojobox = { git = "https://github.com/ratulb/mojobox", rev = "96fd7dc46ac426dda5f3e0784f2cf9f2275b69ed" }
 
 [dependencies]
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "82b6b955808ac6855bc842dcbbf53011202a97f7" }
 mojo = "==1.2.0"
 flare = { git = "https://github.com/ratulb/flare.git", rev = "98d302725e764c42fcad2fd73da21b59eedff0ad" }
-mojobox = { git = "https://github.com/ratulb/mojobox", rev = "96fd7dc46ac426dda5f3e0784f2cf9f2275b69ed" }
 
 [tasks]
 test-simnet = "mojo -I . tests/test_simnet.mojo"

@@ -1,5 +1,5 @@
-from mojobox.host_runtime import *
-from mojobox.http import *
+from .host_contract import *
+from .http import *
 
 from .composite_http import CompositeHttp
 from .host_runtime import (

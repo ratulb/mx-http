@@ -8,7 +8,7 @@ from flare.http import (
     Response,
 )
 
-from mojobox.http import (
+from .http import (
     HTTP_OK,
     Http,
     HttpReader,

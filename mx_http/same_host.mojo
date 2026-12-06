@@ -7,8 +7,8 @@ from flare.runtime import libc_usleep
 from flare.runtime._thread import ThreadHandle, _OpaquePtr, _null_ptr
 from flare.uds import UnixListener, UnixStream
 
-from mojobox import XMLform, data_limits
-from mojobox.http import (
+from mxtree import XMLform, data_limits
+from .http import (
     HTTP_BAD_REQUEST,
     HTTP_INTERNAL_SERVER_ERROR,
     HTTP_UNAUTHORIZED,

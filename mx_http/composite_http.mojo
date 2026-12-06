@@ -1,4 +1,4 @@
-from mojobox.http import Http, HttpReader, HttpReq, HttpResp, HttpResult, NET_DENIED
+from .http import Http, HttpReader, HttpReq, HttpResp, HttpResult, NET_DENIED
 
 from .http_flare import FlareHttp
 from .node_table import NodeTable

@@ -5,7 +5,7 @@ from std.testing import assert_equal, assert_true
 from flare.uds import UnixStream
 from flare.utils import SIGKILL, exit, fork, kill, usleep, waitpid
 
-from mojobox.http import (
+from mx_http.http import (
     HTTP_OK,
     HTTP_UNAUTHORIZED,
     HttpIn,

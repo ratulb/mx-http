@@ -1,6 +1,6 @@
 from flare.prelude import ServerConfig, SocketAddr, HttpServer
 
-from mojobox.http import HttpIn
+from .http import HttpIn
 
 from .inbound_flare import BridgeHandler
 from .node_table import NodeTable

@@ -2,7 +2,7 @@ from std.collections import Dict
 
 from flare.http import Handler, Request, Response
 
-from mojobox.http import HttpIn, HttpInReq
+from .http import HttpIn, HttpInReq
 
 from .node_table import NodeTable
 

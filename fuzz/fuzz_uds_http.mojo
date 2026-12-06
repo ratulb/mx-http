@@ -1,7 +1,7 @@
 from std.collections import Dict
 from std.testing import assert_true
 
-from mojobox.http import HttpReq, HttpResp
+from mx_http.http import HttpReq, HttpResp
 
 from mx_http.same_host import (
     decode_request,

@@ -10,8 +10,8 @@ from flare.runtime._thread import (
     _null_ptr,
 )
 
-from mojobox.host_runtime import Driver, HostWork, IdSource, ReplySink, WorkQueue
-from mojobox.http import (
+from .host_contract import Driver, HostWork, IdSource, ReplySink, WorkQueue
+from .http import (
     HTTP_SERVICE_UNAVAILABLE,
     HttpIn,
     HttpInReq,
