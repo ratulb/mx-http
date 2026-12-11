@@ -53,13 +53,9 @@ struct FlareHttp(Http, Movable):
     def __init__(out self, var nodes: NodeTable):
         self.nodes = nodes^
 
-    def send(mut self, node: String, req: HttpReq, timeout_ms: Int) raises -> HttpResult:
-        if not valid_http_req(req):
-            return HttpResult(NET_DENIED, HttpResp())
-        if node not in self.nodes.by_name:
-            return HttpResult(NET_DENIED, HttpResp())
-        var cfg = self.nodes.by_name[node].copy()
-        var url = cfg.base_url + req.path
+    def _send_with_url(
+        mut self, url: String, req: HttpReq, timeout_ms: Int, inject_auth: Bool, token: String
+    ) raises -> HttpResult:
         var client = HttpClient(
             max_redirects=0,
             timeout_ms=timeout_ms,
@@ -67,13 +63,30 @@ struct FlareHttp(Http, Movable):
         var flare_req = Request(method=req.method, url=url)
         for e in req.headers.items():
             flare_req.headers.set(e.key, e.value)
-        flare_req.headers.set(String("authorization"), String("Bearer ") + cfg.token)
+        if inject_auth:
+            flare_req.headers.set(String("authorization"), String("Bearer ") + token)
         flare_req.body = _bytes_of(req.body)
         try:
             var resp = client.send(flare_req)
             return HttpResult(NET_OK, HttpResp(resp.status, _headers_of(resp.headers), resp.text()))
         except e:
             return HttpResult(_error_kind(e), HttpResp())
+
+    def send(mut self, node: String, req: HttpReq, timeout_ms: Int) raises -> HttpResult:
+        if not valid_http_req(req):
+            return HttpResult(NET_DENIED, HttpResp())
+        if node not in self.nodes.by_name:
+            return HttpResult(NET_DENIED, HttpResp())
+        var cfg = self.nodes.by_name[node].copy()
+        var url = cfg.base_url + req.path
+        return self._send_with_url(url.copy(), req.copy(), timeout_ms, True, cfg.token.copy())
+
+    def send_url(
+        mut self, url: String, req: HttpReq, timeout_ms: Int
+    ) raises -> HttpResult:
+        if not valid_http_req(req):
+            return HttpResult(NET_DENIED, HttpResp())
+        return self._send_with_url(url.copy(), req.copy(), timeout_ms, False, String())
 
     def open_stream(
         mut self, node: String, req: HttpReq, timeout_ms: Int

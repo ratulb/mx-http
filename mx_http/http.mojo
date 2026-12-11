@@ -195,6 +195,15 @@ trait Http:
     ) raises -> HttpResult:
         ...
 
+    def send_url(
+        mut self, url: String, req: HttpReq, timeout_ms: Int
+    ) raises -> HttpResult:
+        # Default: transports without a generic-URL client refuse.
+        _ = url
+        _ = req
+        _ = timeout_ms
+        return HttpResult(NET_DENIED, HttpResp())
+
     def open_stream(
         mut self, node: String, req: HttpReq, timeout_ms: Int
     ) raises -> HttpReader:
