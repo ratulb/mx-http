@@ -84,7 +84,9 @@ struct FlareHttp(Http, Movable):
     def send_url(
         mut self, url: String, req: HttpReq, timeout_ms: Int
     ) raises -> HttpResult:
-        if not valid_http_req(req):
+        # Generic-URL send: the caller owns auth headers, so the node
+        # transport's header ban does not apply here.
+        if req.method.byte_length() == 0 or url.byte_length() == 0:
             return HttpResult(NET_DENIED, HttpResp())
         return self._send_with_url(url.copy(), req.copy(), timeout_ms, False, String())
 
