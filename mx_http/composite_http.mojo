@@ -22,6 +22,11 @@ struct CompositeHttp(Http, Movable):
             return self.uds.send(node, req, timeout_ms)
         return self.http.send(node, req, timeout_ms)
 
+    def send_url(
+        mut self, url: String, req: HttpReq, timeout_ms: Int
+    ) raises -> HttpResult:
+        return self.http.send_url(url.copy(), req.copy(), timeout_ms)
+
     def open_stream(
         mut self, node: String, req: HttpReq, timeout_ms: Int
     ) raises -> HttpReader:
