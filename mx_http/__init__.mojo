@@ -1,3 +1,5 @@
+from flare.runtime._thread import ThreadHandle, _OpaquePtr, _null_ptr
+
 from .host_contract import *
 from .http import *
 
