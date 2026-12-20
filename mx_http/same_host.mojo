@@ -36,7 +36,8 @@ def _frame_header(n: Int) raises -> String:
         raise Error("uds: frame too large")
     var text = String(n)
     while text.byte_length() < UDS_HEADER_BYTES:
-        text = String("0") + text
+        var prev = text
+        text = String("0") + prev
     return text^
 
 

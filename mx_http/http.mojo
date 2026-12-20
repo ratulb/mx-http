@@ -170,7 +170,7 @@ struct HttpReader(Movable):
 def valid_http_req(req: HttpReq) -> Bool:
     if not req.path.startswith("/"):
         return False
-    if req.path.find("//") >= 0:
+    if "//" in req.path:
         return False
     for c in req.path.as_bytes():
         if c == 13 or c == 10 or c == 92:

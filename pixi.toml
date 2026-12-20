@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Ratul Buragohain <ratul75@hotmail.com>"]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://prefix.dev/mojo-forge", "https://conda.modular.com/max", "conda-forge"]
 name = "mx-http"
 platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
 preview = ["pixi-build"]
@@ -14,22 +14,23 @@ version = "0.1.0"
 backend = { name = "pixi-build-mojo", version = "==0.2.10" }
 
 [package.build-dependencies]
-mojo-compiler = ">=1.2.0"
-mxtree = { git = "https://github.com/ratulb/mxtree", rev = "76ffdd15f02cf4e0edf57077e061a5f4e5082b3c" }
-flare = { git = "https://github.com/ehsanmok/flare.git", rev = "bbabd5471a94bb2ae3287895b58828bafe9f6c1c" }
+mojo-compiler = ">=1.3.0"
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "1aa889b46f09360400de9336e1d38b4b8a70fac9" }
+flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [package.host-dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev = "76ffdd15f02cf4e0edf57077e061a5f4e5082b3c" }
-flare = { git = "https://github.com/ehsanmok/flare.git", rev = "bbabd5471a94bb2ae3287895b58828bafe9f6c1c" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "1aa889b46f09360400de9336e1d38b4b8a70fac9" }
+flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [package.run-dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev = "76ffdd15f02cf4e0edf57077e061a5f4e5082b3c" }
-flare = { git = "https://github.com/ehsanmok/flare.git", rev = "bbabd5471a94bb2ae3287895b58828bafe9f6c1c" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "1aa889b46f09360400de9336e1d38b4b8a70fac9" }
+flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev = "76ffdd15f02cf4e0edf57077e061a5f4e5082b3c" }
-mojo = "==1.2.0"
-flare = { git = "https://github.com/ehsanmok/flare.git", rev = "bbabd5471a94bb2ae3287895b58828bafe9f6c1c" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev = "1aa889b46f09360400de9336e1d38b4b8a70fac9" }
+mojo = "==1.3.0"
+flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
+json = { git = "https://github.com/ehsanmok/json.git", tag = "v0.5.0" }
 
 [tasks]
 test-simnet = "mojo -I . tests/test_simnet.mojo"

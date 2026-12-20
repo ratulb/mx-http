@@ -42,7 +42,7 @@ def _headers_of(headers: HeaderMap) raises -> Dict[String, String]:
 
 def _error_kind(e: Error) -> Int:
     var msg = String(e).lower()
-    if msg.find("timeout") >= 0:
+    if "timeout" in msg:
         return NET_TIMEOUT
     return NET_REFUSED
 
