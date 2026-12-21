@@ -24,11 +24,11 @@ fault-tolerant and reproducible.
 
 ## Install
 
-Requires Mojo `1.2.0` and pixi:
+Requires Mojo `1.3.0` and pixi:
 
 ```toml
 [dependencies]
-mojo = "==1.2.0"
+mojo = "==1.3.0"
 mx-http = { git = "https://github.com/ratulb/mx-http", rev = "<pinned-rev>" }
 ```
 

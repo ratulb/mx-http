@@ -6,4 +6,4 @@
 
 # `mx-http`
 
-HTTP/UDS transport adapter. `mxcore.Host`, `mxhost`, `mxrun`. Canonical vision: `mxcore/docs/VISION.md`.
+HTTP/UDS transport adapter. `mxloom.Host`, `mxhost`, `mxrun`. Canonical vision: `mxcore/docs/VISION.md`.

@@ -6,4 +6,4 @@
 
 # Vision (`mx-http`)
 
-`mx-http` transport; standalone + k8s; `mxcore.Host`; `mxhost`; `mxrun`; `mx-lang`; `mxpersist`; `mxdb-pg`. **No `mxwork`.** Canonical: `mxcore/docs/VISION.md`.
+`mx-http` transport; standalone + k8s; `mxloom.Host`; `mxhost`; `mxrun`; `mx-lang`; `mxpersist`; `mxdb-pg`. **No `mxwork`.** Canonical: `mxcore/docs/VISION.md`.
