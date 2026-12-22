@@ -1,5 +1,7 @@
 from std.collections import Dict
 from std.memory import Pointer
+from std.os import getenv
+from std.os.path import join
 from std.testing import assert_equal, assert_true
 
 from flare.uds import UnixStream
@@ -34,11 +36,13 @@ from mx_http.same_host import (
 
 
 def socket_path() raises -> String:
-    return String("/tmp/opencode/mx_http_same_host_test.sock")
+    return join(getenv("TMPDIR", "/tmp"), String("mx_http_same_host_test.sock"))
 
 
 def composite_socket_path() raises -> String:
-    return String("/tmp/opencode/mx_http_composite_test.sock")
+    return join(
+        getenv("TMPDIR", "/tmp"), String("mx_http_composite_test.sock")
+    )
 
 
 struct EchoInbound(HttpIn, Movable):
@@ -143,7 +147,9 @@ def test_composite_uds_round_trip() raises:
 
 
 def test_composite_uds_rejects_wrong_token() raises:
-    var socket = String("/tmp/opencode/mx_http_composite_auth_test.sock")
+    var socket = join(
+        getenv("TMPDIR", "/tmp"), String("mx_http_composite_auth_test.sock")
+    )
     var url = String("unix:") + socket
     var handler = PeerEchoInbound()
     var handler_ptr = Pointer[PeerEchoInbound, MutUntrackedOrigin](
@@ -165,7 +171,10 @@ def test_composite_uds_rejects_wrong_token() raises:
 
 
 def test_composite_uds_rejects_empty_token() raises:
-    var socket = String("/tmp/opencode/mx_http_composite_empty_token_test.sock")
+    var socket = join(
+        getenv("TMPDIR", "/tmp"),
+        String("mx_http_composite_empty_token_test.sock"),
+    )
     var url = String("unix:") + socket
     var handler = PeerEchoInbound()
     var handler_ptr = Pointer[PeerEchoInbound, MutUntrackedOrigin](
