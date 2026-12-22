@@ -19,7 +19,7 @@ fault-tolerant and reproducible.
 - [Testing](#testing)
 - [Layout](#layout)
 - [Boundaries and conventions](#boundaries-and-conventions)
-- [Status and limits](#status-and-limits)
+- [Limits](#limits)
 - [Further reading](#further-reading)
 
 ## Install
@@ -115,6 +115,7 @@ Everything in the stack is written against two traits in
 | Contract | Method | Meaning |
 |---|---|---|
 | `Http` | `send(node, HttpReq, timeout_ms) -> HttpResult` | outbound request to a named node |
+| `Http` | `send_url(url, HttpReq, timeout_ms) -> HttpResult` | outbound request to a full URL (transports without a generic-URL client refuse with `NET_DENIED`) |
 | `Http` | `open_stream(node, HttpReq, timeout_ms) -> HttpReader` | streaming request |
 | `HttpIn` | `serve(HttpInReq) -> HttpResp` | inbound request handling |
 
@@ -133,11 +134,11 @@ The data types:
 - `HttpChunk{kind, data}` - an empty `data` with `NET_OK` marks end of stream.
 
 `valid_http_req` confines what a caller may send. A request is rejected when
-its path is absolute (`https://...`) or contains `//`, CR, LF or a backslash,
-or when the caller tries to set a header the transport owns: `Host`,
-`Authorization`, `Cookie`, `X-Forwarded-For`, `X-Forwarded-Proto`,
-`X-Forwarded-Host`. The transport sets the bearer token itself from the node
-table.
+its path does not start with `/` (a full URL such as `https://...`), or
+contains `//`, CR, LF or a backslash, or when the caller tries to set a header
+the transport owns: `Host`, `Authorization`, `Cookie`, `X-Forwarded-For`,
+`X-Forwarded-Proto`, `X-Forwarded-Host`. The transport sets the bearer token
+itself from the node table.
 
 The same module also carries the HTTP status constants (`HTTP_OK`,
 `HTTP_ACCEPTED`, `HTTP_UNAUTHORIZED`, `HTTP_CONFLICT`, `HTTP_TOO_MANY_REQUESTS`,
@@ -297,7 +298,6 @@ pixi run test
 | `mx_http/simnet.mojo` | deterministic fake transports |
 | `tests/` | contract, bridge, client, host-runtime and UDS tests |
 | `fuzz/` | UDS HTTP codec fuzzing |
-| `docs/` | vision note |
 
 ## Boundaries and conventions
 
@@ -311,7 +311,7 @@ pixi run test
 - Network access is confined to the transport adapters and the driver
   runtime; contracts, codecs and simulations are testable without sockets.
 
-## Status and limits
+## Limits
 
 - Streaming (`open_stream`) is fully exercised only by `SimNet`. The real
   transports currently return a closed reader; streaming HTTP/UDS is not
@@ -320,11 +320,9 @@ pixi run test
   pool connections.
 - The plain UDS server helpers authenticate by node table only; use the
   `UdsAuth` variants when the server itself must reject unknown tokens.
-- Private repository while it evolves.
 
 ## Further reading
 
-- `docs/VISION.md` - this repo's vision note.
 - `tests/test_same_host.mojo` - executable examples of UDS framing,
   composite routing, and authentication.
 - `tests/test_host_runtime.mojo` - the driver thread and queue inbound.
