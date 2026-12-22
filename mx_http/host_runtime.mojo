@@ -133,7 +133,7 @@ def _driver_loop[
         unsafe_from_address=Int(arg)
     )
     var running = Pointer(to=ctx[].running).unsafe_bitcast[Scalar[DType.int64]]()
-    while Atomic[Int64].load[ordering=Ordering.ACQUIRE](running) != 0:
+    while Atomic[Int64].load[ordering=Ordering.acquire](running) != 0:
         try:
             var item = ctx[].queue[].dequeue(10)
             if item:
@@ -171,7 +171,7 @@ struct DriverThread[
         var running = Pointer(to=self.context[].running).unsafe_bitcast[
             Scalar[DType.int64]
         ]()
-        Atomic[Int64].store[ordering=Ordering.RELEASE](running, 0)
+        Atomic[Int64].store[ordering=Ordering.release](running, 0)
         if self.handle:
             var handle = self.handle.take()
             handle.join()
@@ -185,10 +185,10 @@ def spawn_driver[
     driver: Pointer[D, MutUntrackedOrigin],
     queue: Pointer[Q, MutUntrackedOrigin],
 ) raises -> DriverThread[D, Q]:
-    var context = alloc(Layout[DriverContext[D, Q]](count=1)).unsafe_leak()
+    var context = alloc(Layout[DriverContext[D, Q]](length=1)).unsafe_leak()
     context.unsafe_write(DriverContext[D, Q](driver, queue, Int64(0)))
     var running = Pointer(to=context[].running).unsafe_bitcast[Scalar[DType.int64]]()
-    Atomic[Int64].store[ordering=Ordering.RELEASE](running, Int64(1))
+    Atomic[Int64].store[ordering=Ordering.release](running, Int64(1))
     var handle = ThreadHandle.spawn_os[_driver_loop[D, Q]](
         _OpaquePtr(unsafe_from_address=Int(context))
     )

@@ -364,12 +364,12 @@ def _uds_once_loop[I: HttpIn & Movable & Deinitable](arg: _OpaquePtr) -> _Opaque
     var ready = Pointer(to=ctx[].ready).unsafe_bitcast[Scalar[DType.int64]]()
     try:
         var listener = UnixListener.bind_with_options(ctx[].path)
-        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(1))
+        Atomic[Int64].store[ordering=Ordering.release](ready, Int64(1))
         var stream = listener.accept()
         _serve_stream_auth(stream, ctx[].handler, ctx[].auth)
-        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(2))
+        Atomic[Int64].store[ordering=Ordering.release](ready, Int64(2))
     except:
-        Atomic[Int64].store[ordering=Ordering.RELEASE](ready, Int64(-1))
+        Atomic[Int64].store[ordering=Ordering.release](ready, Int64(-1))
     return _null_ptr()
 
 
@@ -391,7 +391,7 @@ struct UdsServerThread[I: HttpIn & Movable & Deinitable](Movable):
         ]()
         var deadline = perf_counter_ns() + timeout_ms * 1_000_000
         while True:
-            var state = Atomic[Int64].load[ordering=Ordering.ACQUIRE](ready)
+            var state = Atomic[Int64].load[ordering=Ordering.acquire](ready)
             if state == 1 or state == 2:
                 return
             if state < 0:
@@ -412,7 +412,7 @@ def spawn_uds_once[I: HttpIn & Movable & Deinitable](
     handler: Pointer[I, MutUntrackedOrigin],
     var auth: UdsAuth,
 ) raises -> UdsServerThread[I]:
-    var context = alloc(Layout[UdsOnceContext[I]](count=1)).unsafe_leak()
+    var context = alloc(Layout[UdsOnceContext[I]](length=1)).unsafe_leak()
     context.unsafe_write(UdsOnceContext[I](path, handler, auth^, Int64(0)))
     var handle = ThreadHandle.spawn_os[_uds_once_loop[I]](
         _OpaquePtr(unsafe_from_address=Int(context))

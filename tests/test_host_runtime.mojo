@@ -49,11 +49,11 @@ def test_shared_work_queue_contract() raises:
 
 
 def test_threaded_queue_inbound() raises:
-    var queue_raw = alloc(Layout[SharedWorkQueue](count=1)).unsafe_leak()
+    var queue_raw = alloc(Layout[SharedWorkQueue](length=1)).unsafe_leak()
     queue_raw.unsafe_write(SharedWorkQueue())
-    var driver_raw = alloc(Layout[FakeDriver](count=1)).unsafe_leak()
+    var driver_raw = alloc(Layout[FakeDriver](length=1)).unsafe_leak()
     driver_raw.unsafe_write(FakeDriver())
-    var ids_raw = alloc(Layout[QueueIds](count=1)).unsafe_leak()
+    var ids_raw = alloc(Layout[QueueIds](length=1)).unsafe_leak()
     ids_raw.unsafe_write(QueueIds())
     var inbound = QueueInbound[QueueIds, SharedWorkQueue](ids_raw, queue_raw)
     var worker = spawn_driver[FakeDriver, SharedWorkQueue](driver_raw, queue_raw)
