@@ -1,0 +1,19 @@
+{
+  "channels": [
+    "https://prefix.dev/mojo-forge",
+    "https://conda.modular.com/max",
+    "https://conda.anaconda.org/conda-forge"
+  ],
+  "hostPlatform": "osx-arm64",
+  "buildPlatform": "osx-arm64",
+  "variantConfiguration": {
+    "c_stdlib": [
+      "macosx_deployment_target"
+    ],
+    "c_stdlib_version": [
+      "13.0"
+    ]
+  },
+  "variantFiles": [],
+  "workDirectory": "/home/ubuntu/scratch/mx-http/.pixi/meta-v0/flare-7bXQz_D7XN8/work/281e01a8-VTyqfJb0AGo"
+}

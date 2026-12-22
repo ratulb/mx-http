@@ -1,0 +1,79 @@
+{
+  "outputs": [
+    {
+      "metadata": {
+        "name": "mxtree",
+        "version": "0.1.0",
+        "build": "hb0f4dca_0",
+        "buildNumber": 0,
+        "subdir": "linux-64",
+        "license": null,
+        "licenseFamily": null,
+        "noarch": false,
+        "purls": null,
+        "pythonSitePackagesPath": null,
+        "variant": {
+          "target_platform": "linux-64"
+        }
+      },
+      "buildDependencies": {
+        "depends": [
+          {
+            "name": "mojo-compiler",
+            "binary": {
+              "version": ">=1.3.0",
+              "build": null,
+              "buildNumber": null,
+              "fileName": null,
+              "extras": null,
+              "flags": null,
+              "channel": null,
+              "subdir": null,
+              "md5": null,
+              "sha256": null,
+              "url": null,
+              "license": null,
+              "condition": null
+            }
+          }
+        ],
+        "constraints": []
+      },
+      "hostDependencies": {
+        "depends": [
+          {
+            "name": "mojo-compiler",
+            "pinCompatible": {
+              "exact": true
+            }
+          }
+        ],
+        "constraints": []
+      },
+      "runDependencies": {
+        "depends": [
+          {
+            "name": "mojo-compiler",
+            "pinCompatible": {
+              "exact": true
+            }
+          }
+        ],
+        "constraints": []
+      },
+      "ignoreRunExports": {
+        "byName": [],
+        "fromPackage": []
+      },
+      "runExports": {
+        "weak": [],
+        "strong": [],
+        "noarch": [],
+        "weakConstrains": [],
+        "strongConstrains": []
+      },
+      "inputGlobs": null
+    }
+  ],
+  "inputGlobs": []
+}

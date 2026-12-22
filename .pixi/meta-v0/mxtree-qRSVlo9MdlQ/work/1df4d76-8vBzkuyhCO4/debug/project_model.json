@@ -1,0 +1,40 @@
+{
+  "name": "mxtree",
+  "buildStringPrefix": null,
+  "buildNumber": null,
+  "version": "0.1.0",
+  "description": null,
+  "authors": null,
+  "license": null,
+  "licenseFile": null,
+  "readme": null,
+  "homepage": null,
+  "repository": null,
+  "documentation": null,
+  "targets": {
+    "defaultTarget": {
+      "hostDependencies": {},
+      "buildDependencies": {
+        "mojo-compiler": {
+          "binary": {
+            "version": ">=1.3.0",
+            "build": null,
+            "buildNumber": null,
+            "fileName": null,
+            "extras": null,
+            "flags": null,
+            "channel": null,
+            "subdir": null,
+            "md5": null,
+            "sha256": null,
+            "url": null,
+            "license": null,
+            "condition": null
+          }
+        }
+      },
+      "runDependencies": {},
+      "runConstraints": {}
+    }
+  }
+}
