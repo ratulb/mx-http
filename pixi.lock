@@ -83,7 +83,7 @@ environments:
       - conda: https://conda.modular.com/max/noarch/mojo-python-1.3.0-libpython_release.conda
       - conda_source: flare[a02f6482] @ git+https://github.com/ehsanmok/flare?rev=281e01a8b09019abe4a622e5aac2c58208cec39e#281e01a8b09019abe4a622e5aac2c58208cec39e
       - conda_source: json[58219243] @ git+https://github.com/ehsanmok/json?tag=v0.5.0#62f6e47c3a40e56e21c19b10bf0b5bcc2c0aee50
-      - conda_source: mxtree[55723f98] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+      - conda_source: mxtree[625d41b8] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
@@ -143,7 +143,7 @@ environments:
       - conda: https://conda.modular.com/max/noarch/mojo-python-1.3.0-libpython_release.conda
       - conda_source: flare[0f6b71b2] @ git+https://github.com/ehsanmok/flare?rev=281e01a8b09019abe4a622e5aac2c58208cec39e#281e01a8b09019abe4a622e5aac2c58208cec39e
       - conda_source: json[be23253a] @ git+https://github.com/ehsanmok/json?tag=v0.5.0#62f6e47c3a40e56e21c19b10bf0b5bcc2c0aee50
-      - conda_source: mxtree[d73cc773] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+      - conda_source: mxtree[fec02f17] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -197,7 +197,7 @@ environments:
       - conda: https://conda.modular.com/max/osx-arm64/mojo-compiler-1.3.0-release.conda
       - conda_source: flare[07ec5b9c] @ git+https://github.com/ehsanmok/flare?rev=281e01a8b09019abe4a622e5aac2c58208cec39e#281e01a8b09019abe4a622e5aac2c58208cec39e
       - conda_source: json[25771ed2] @ git+https://github.com/ehsanmok/json?tag=v0.5.0#62f6e47c3a40e56e21c19b10bf0b5bcc2c0aee50
-      - conda_source: mxtree[c895c2f8] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+      - conda_source: mxtree[7366ad11] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -2950,7 +2950,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_8.conda
   - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_8.conda
   - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/simdjson-4.6.11-h45ce4d5_0.conda
-- conda_source: mxtree[55723f98] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+- conda_source: mxtree[625d41b8] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
   version: 0.1.0
   build: hb0f4dca_0
   subdir: linux-64
@@ -3006,7 +3006,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
   - conda: https://conda.modular.com/max/linux-64/mojo-compiler-1.3.0-release.conda
   - conda: https://conda.modular.com/max/noarch/mojo-python-1.3.0-nolibpython_release.conda
-- conda_source: mxtree[c895c2f8] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+- conda_source: mxtree[7366ad11] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
   version: 0.1.0
   build: h60d57d3_0
   subdir: osx-arm64
@@ -3054,7 +3054,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
   - conda: https://conda.modular.com/max/noarch/mojo-python-1.3.0-libpython_release.conda
   - conda: https://conda.modular.com/max/osx-arm64/mojo-compiler-1.3.0-release.conda
-- conda_source: mxtree[d73cc773] @ git+https://github.com/ratulb/mxtree?rev=1df4d76592f42b1d4d3197678defd77d721d8303#1df4d76592f42b1d4d3197678defd77d721d8303
+- conda_source: mxtree[fec02f17] @ git+https://github.com/ratulb/mxtree?rev=28a986461333e3f6e4c0b452d092965a3a8ff2f7#28a986461333e3f6e4c0b452d092965a3a8ff2f7
   version: 0.1.0
   build: he8cfe8b_0
   subdir: linux-aarch64

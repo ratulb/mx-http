@@ -15,19 +15,19 @@ backend = { name = "pixi-build-mojo", version = "==0.2.10" }
 
 [package.build-dependencies]
 mojo-compiler = ">=1.3.0"
-mxtree = { git = "https://github.com/ratulb/mxtree", rev="1df4d76592f42b1d4d3197678defd77d721d8303" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev="28a986461333e3f6e4c0b452d092965a3a8ff2f7" }
 flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [package.host-dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev="1df4d76592f42b1d4d3197678defd77d721d8303" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev="28a986461333e3f6e4c0b452d092965a3a8ff2f7" }
 flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [package.run-dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev="1df4d76592f42b1d4d3197678defd77d721d8303" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev="28a986461333e3f6e4c0b452d092965a3a8ff2f7" }
 flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 
 [dependencies]
-mxtree = { git = "https://github.com/ratulb/mxtree", rev="1df4d76592f42b1d4d3197678defd77d721d8303" }
+mxtree = { git = "https://github.com/ratulb/mxtree", rev="28a986461333e3f6e4c0b452d092965a3a8ff2f7" }
 mojo = "==1.3.0"
 flare = { git = "https://github.com/ehsanmok/flare.git", rev = "281e01a8b09019abe4a622e5aac2c58208cec39e" }
 json = { git = "https://github.com/ehsanmok/json.git", tag = "v0.5.0" }
